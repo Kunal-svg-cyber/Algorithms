@@ -1,0 +1,35 @@
+#include <iostream>
+#include <vector>
+#include <algorithm>
+using namespace std;
+int main(){
+  int n_p,n_s;
+  cin >> n_p >> n_s;
+  vector<int> pl(n_p);
+  for(int k=0;k<n_p;k++){
+    cin>>pl[k];
+  }
+  int s_i=0;
+  while(s_i < n_s){
+    int x,y;
+    cin>>x>>y;
+    int ps=0;
+    while(ps < n_p){
+      if(pl[ps]==x){
+        pl[ps]=y;
+        break;
+      }
+      ps++;
+    }
+    s_i++;
+  }
+  sort(pl.begin(),pl.end());
+  for(int k=0;k<n_p;k++){
+    cout<<pl[k];
+    if(k + 1 < n_p){
+      cout << " ";
+    }
+  }
+  cout << "\n";
+  return 0;
+}
