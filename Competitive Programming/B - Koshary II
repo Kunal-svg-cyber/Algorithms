@@ -1,0 +1,21 @@
+#include <bits/stdc++.h>
+using namespace std;
+#define ll long long
+int main(){
+    ios::sync_with_stdio(0);
+    cin.tie(0);
+    int t;
+    cin>>t;
+    while(t--){
+        ll x,k;
+        cin >> x >> k;
+        ll miv = k + k / 2;
+        ll mav = 3 * k - k / 2;
+        if(x < miv || x > mav){
+            cout << "NO\n";
+        }else{
+            cout << "YES\n";
+        }
+    }
+    return 0;
+}
