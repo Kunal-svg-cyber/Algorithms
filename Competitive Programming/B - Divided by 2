@@ -1,0 +1,19 @@
+#include <iostream>
+using namespace std;
+int main(){
+  int a,b;
+  cin >> a >> b;
+  if(b >= 2 * a){
+    cout << -1 << endl;
+    return 0;
+  }
+  double s = 0 , x  = a;
+  int c = 0;
+  while (s < b){
+    s += x;
+    x /= 2;
+    c++;
+  }
+  cout << c << endl;
+  return 0;
+}
