@@ -1,0 +1,35 @@
+#include <bits/stdc++.h>
+#include <vector>
+#include <iostream>
+using namespace std;
+
+void solve(){
+    int n;
+    cin >> n;
+    vector<int> state(n + 1, 0);
+    for(int s=1;s<=n;s++){
+        for(int p=s;p<=n;p+=s){
+            state[p] ^= 1;
+        }
+        if(state[s] == 1 && s < n){
+            state[s + 1] ^= 1;
+        }
+    }
+    int a = 0;
+    for(int i=1;i<=n;i++){
+        a += state[i];
+    }
+    cout << a << "\n";
+}
+
+
+int main() {
+	int tc;
+	if(cin >> tc){
+	    while(tc--){
+	        solve();
+	    }
+	}
+	return 0;
+
+}
