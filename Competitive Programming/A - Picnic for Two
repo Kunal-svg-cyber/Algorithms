@@ -1,0 +1,25 @@
+#include <iostream>
+using namespace std;
+long long g(long long u, long long v){
+    while(v != 0){
+        long long r = u % v;
+        u=v;
+        v=r;
+    }
+    return u;
+}
+int main(){
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+    int t;
+    cin>>t;
+    while(t--){
+        long long l,a,b;
+        cin>>l>>a>>b;
+        long long x=g(a,l);
+        long long y=g(b,l);
+        long long k=(x/g(x,y)) * y;
+        cout <<(l/k) << "\n";
+    }
+    return 0;
+}
