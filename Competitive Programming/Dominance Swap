@@ -1,0 +1,35 @@
+#include <bits/stdc++.h>
+#include <vector>
+#include <iostream>
+using namespace std;
+
+int main() {
+	ios::sync_with_stdio(false);
+	cin.tie(NULL);
+	int t;
+	if(!(cin >> t)) return 0;
+	while(t--){
+	    int n,x,y;
+	    cin >> n >> x >> y;
+	    vector<long long> a(n + 1);
+	    for(int i=1;i<=n;i++) cin >> a[i];
+	    
+	    vector<int> b(n + 1);
+	    for(int i=1;i<=n;i++) cin >> b[i];
+	    
+	    int u = b[x], v= b[y];
+	    int l = u < v ? u : v;
+	    int r = u > v ? u : v;
+	    
+	    long long m = 0;
+	    for(int i=1;i<=n;i++){
+	        if(i==x || i ==y) continue;
+	        if(b[i] > l && b[i] < r){
+	            m += a[i];
+	        }
+	    }
+	    long long ak = a[x] * a[y] + (a[x] + a[y]) * m;
+	    cout << ak << '\n';
+	}
+	return 0;
+}
