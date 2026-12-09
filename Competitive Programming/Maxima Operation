@@ -1,0 +1,75 @@
+#include <iostream>
+#include <vector>
+#include <algorithm>
+using namespace std;
+
+int main() {
+	ios::sync_with_stdio(0);
+	cin.tie(0);
+	
+	int tc;
+	cin >> tc;
+	while(tc--){
+	    int n,q;
+	    cin >> n >> q;
+	    vector<long long> a(n);
+	    for(int i=0;i<n;i++) cin >> a[i];
+	    
+	    sort(a.begin(), a.end());
+	    
+	    vector<long long> s(n + 1, 0);
+	    for(int j = 1; j <=n;j++){
+	        long long x = a[n - j];
+	        s[j] = s[j - 1] + (j % 2 ? x : -x);
+	    }
+	    vector<long long> os, es;
+	    vector<int> oi,ei;
+	    for(int j=1;j<= n; j++){
+	        if(j % 2) {
+	            os.push_back(s[j]);
+	            oi.push_back(j);
+	        }else{
+	            es.push_back(s[j]);
+	            ei.push_back(j);
+	        }
+	    }
+	    while(q--){
+	        long long k;
+	        cin>>k;
+	        if(k >= s[1]){
+	            cout<<0<<' ';
+	            continue;
+	        }
+	        if(n==1 || k <= s[2]){
+	            cout<<1<<' ';
+	            continue;
+	        }
+	        int stop_at = n + 1;
+	        int l=1,r = (int)os.size() - 1;
+	        while(l<=r){
+	            int m = (l + r) / 2;
+	            if(os[m] <= k){
+	                stop_at = min(stop_at, oi[m]);
+	                r=m - 1;
+	            }else{
+	                l=m + 1;
+	            }
+	        }
+	        l=1;
+	        r=(int)es.size() - 1;
+	        while(l <= r){
+	            int m = (l + r) / 2;
+	            if(es[m] >= k){
+	                stop_at = min(stop_at,ei[m]);
+	                r=m - 1;
+	            }else{
+	                l = m + 1;
+	            }
+	        }
+	        cout << min(n, stop_at - 1) << ' ';
+	    }
+	    cout << '\n';
+	}
+	return 0;
+
+}
