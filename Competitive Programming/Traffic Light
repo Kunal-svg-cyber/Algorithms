@@ -1,0 +1,13 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+	ios::sync_with_stdio(false);
+	cin.tie(NULL);
+	long long g,r,t;
+	cin>>g>>r>>t;
+	long long k = t % ( g + r);
+	cout << (k < g ? "GREEN" : "RED") << '\n';
+	return 0;
+
+}
