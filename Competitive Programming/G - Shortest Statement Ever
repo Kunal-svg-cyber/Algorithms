@@ -1,0 +1,80 @@
+#include <iostream>
+#include <vector>
+
+using namespace std;
+using ll = long long;
+
+constexpr ll M = 1000000007LL;
+constexpr int N = 5000000;
+constexpr int D = 2 * N;
+
+int f[D + 1];
+bool c[D + 1];
+vector<int> pr;
+
+void pre(int k) {
+    pr.reserve(700000);
+    f[1] = 1;
+    for (int i = 2; i <= k; ++i) {
+        if (!c[i]) {
+            pr.push_back(i);
+            f[i] = i - 1;
+        }
+        for (int p : pr) {
+            ll x = 1LL * i * p;
+            if (x > k) break;
+            c[x] = true;
+            if (i % p == 0) {
+                f[x] = int(1LL * f[i] * p);
+                break;
+            }
+            f[x] = int(1LL * f[i] * (p - 1));
+        }
+    }
+}
+
+inline ll cb(ll v) {
+    v %= M;
+    return (((v * v) % M) * v) % M;
+}
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    pre(D);
+
+    int t;
+    if (!(cin >> t)) return 0;
+
+    while (t--) {
+        int n;
+        cin >> n;
+
+        ll a = 0;
+        int u = 2 * n;
+
+        for (int d = 1; d <= u; ++d) {
+            ll q = n / d;
+            ll s = cb(q);
+            ll w = s;
+
+            if ((d & 1) == 0) {
+                int h = d >> 1;
+                int r = n % d;
+                if (r < h) {
+                    w = (w * 2) % M;
+                } else {
+                    w = (s + cb(q + 1)) % M;
+                }
+            }
+
+            a += (1LL * f[d] * w) % M;
+            if (a >= M) a -= M;
+        }
+
+        cout << a << '\n';
+    }
+
+    return 0;
+}
