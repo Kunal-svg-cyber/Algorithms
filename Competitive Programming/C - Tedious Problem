@@ -1,0 +1,60 @@
+#include <iostream>
+#include <string>
+#include <vector>
+
+using namespace std;
+
+using L = __int128;
+
+void f() {
+    int n;
+    long long x;
+    cin >> n >> x;
+
+    vector<long long> a(n);
+    for (int i = 0; i < n; i++) {
+        cin >> a[i];
+    }
+
+    L p = 0;
+    string s;
+    s.reserve(n);
+
+    for (int i = 0; i < n; i++) {
+        L v = a[i];
+        L c[3] = {v, v + x, v * x};
+        char o[3] = {'-', '+', '*'};
+
+        L b = -1;
+        char w = 0;
+
+        for (int k = 0; k < 3; k++) {
+            if (c[k] >= p && (b == -1 || c[k] < b)) {
+                b = c[k];
+                w = o[k];
+            }
+        }
+
+        if (b == -1) {
+            cout << -1 << '\n';
+            return;
+        }
+
+        s += w;
+        p = b;
+    }
+
+    cout << s << '\n';
+}
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    int t;
+    cin >> t;
+    while (t--) {
+        f();
+    }
+    return 0;
+}
